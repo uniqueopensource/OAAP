@@ -4,7 +4,13 @@ Both SDKs are development previews for local testing. Pin the gateway public key
 
 ## TypeScript
 
-Download `uniqueoss-oaap-0.1.0-alpha.1.tgz` from [GitHub Releases](https://github.com/uniqueopensource/OAAP/releases). Install in a Node.js 20+ project:
+Available on [npm](https://www.npmjs.com/package/@uniqueoss/oaap). Install the verified preview in a Node.js 20+ project:
+
+```sh
+npm install @uniqueoss/oaap@0.1.0-alpha.1
+```
+
+Alternatively, download the package from [GitHub Releases](https://github.com/uniqueopensource/OAAP/releases) and install it locally:
 
 ```sh
 npm install ./uniqueoss-oaap-0.1.0-alpha.1.tgz
