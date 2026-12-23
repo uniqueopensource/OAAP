@@ -63,7 +63,10 @@ The demo generates local credentials, starts a loopback-only gateway with a temp
 
 ## Downloads
 
-[TypeScript SDK on npm](https://www.npmjs.com/package/@uniqueoss/oaap): `npm install @uniqueoss/oaap@0.1.0-alpha.1`.
+| SDK | Install |
+| --- | --- |
+| [TypeScript (npm)](https://www.npmjs.com/package/@uniqueoss/oaap) | `npm install @uniqueoss/oaap@0.1.0-alpha.1` |
+| [Python (PyPI)](https://pypi.org/project/uniqueossoaap/) | `python -m pip install uniqueossoaap==0.1.0a1` |
 
 [GitHub Releases](https://github.com/uniqueopensource/OAAP/releases) provides the source archive and installable TypeScript and Python SDK preview files. Use the SDKs only for development and local testing. See [SDK installation](sdk/README.md).
 
