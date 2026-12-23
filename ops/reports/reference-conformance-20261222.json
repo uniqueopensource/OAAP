@@ -1,0 +1,130 @@
+{
+  "version": "0.1.0-alpha.1",
+  "date": "2026-12-22",
+  "profile": "local-reference-only",
+  "results": [
+    {
+      "id": "C1",
+      "status": "PASS",
+      "name": "Canonical Unicode key ordering and integer limits"
+    },
+    {
+      "id": "C2",
+      "status": "PASS",
+      "name": "Declare manifest contains typed capabilities"
+    },
+    {
+      "id": "C3",
+      "status": "PASS",
+      "name": "Unauthenticated grant rejected"
+    },
+    {
+      "id": "C4",
+      "status": "PASS",
+      "name": "Authorized read returns a signed receipt"
+    },
+    {
+      "id": "C5",
+      "status": "PASS",
+      "name": "Tool and data-scope violations denied"
+    },
+    {
+      "id": "C6",
+      "status": "PASS",
+      "name": "Forged delegation token is rejected"
+    },
+    {
+      "id": "C7",
+      "status": "PASS",
+      "name": "Budget hard stop"
+    },
+    {
+      "id": "C8",
+      "status": "PASS",
+      "name": "Idempotency replay and conflict"
+    },
+    {
+      "id": "C9",
+      "status": "PASS",
+      "name": "Human gate and separation from agent credential"
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "name": "Expired grant denied"
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "name": "Revocation applied to subsequent invocations"
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "name": "Delegation attenuation and ancestor revocation"
+    },
+    {
+      "id": "C13",
+      "status": "PASS",
+      "name": "Approval timeout does not execute"
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "name": "Dry run produces simulation evidence and does not consume spend"
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "name": "Tampered receipt rejected offline"
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "name": "Sequence and externally retained checkpoint detect gaps/truncation"
+    },
+    {
+      "id": "C17",
+      "status": "PASS",
+      "name": "Approval releases exact held action once, with outcome evidence"
+    },
+    {
+      "id": "C18",
+      "status": "PASS",
+      "name": "Revocation invalidates held approval"
+    },
+    {
+      "id": "C19",
+      "status": "PASS",
+      "name": "Agent cannot exercise admin audit/control privileges"
+    },
+    {
+      "id": "C21",
+      "status": "PASS",
+      "name": "Concurrent requests cannot overdraw grant budget"
+    },
+    {
+      "id": "C22",
+      "status": "PASS",
+      "name": "Verified actual synthetic record state after approve and deny"
+    },
+    {
+      "id": "C23",
+      "status": "PASS",
+      "name": "Signed head checkpoint verifies independently and detects truncation"
+    },
+    {
+      "id": "C20",
+      "status": "NOT_IMPLEMENTED",
+      "name": "Independent principal delivery/checkpoint service, multi-node revocation and distributed crash recovery"
+    }
+  ],
+  "summary": {
+    "PASS": 22,
+    "FAIL": 0,
+    "NOT_IMPLEMENTED": 1
+  },
+  "integrated_script": "ops/local_checks.sh",
+  "integrated_exit_code": 0,
+  "production_certification": false
+}

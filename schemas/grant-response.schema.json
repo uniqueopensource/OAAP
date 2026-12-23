@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/grant-response.v0.1.json",
+  "title": "Successful grant issuance response",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "principal": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "agent": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "tools": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "data_scopes": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "expires_at": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+    },
+    "budget_minor": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    },
+    "currency": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/currency"
+    },
+    "parent_grant_id": {
+      "anyOf": [
+        {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grant_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "token": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/compact-token.v0.1.json"
+    }
+  },
+  "required": [
+    "principal",
+    "agent",
+    "tools",
+    "data_scopes",
+    "expires_at",
+    "budget_minor",
+    "currency",
+    "parent_grant_id",
+    "grant_id",
+    "token"
+  ],
+  "examples": [
+    {
+      "principal": "human-1",
+      "agent": "agent-1",
+      "tools": [
+        "crm.read",
+        "crm.delete"
+      ],
+      "data_scopes": [
+        "demo"
+      ],
+      "expires_at": "2027-01-01T12:00:00Z",
+      "budget_minor": 20,
+      "currency": "USD",
+      "parent_grant_id": null,
+      "grant_id": "grant-1",
+      "token": "eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJodW1hbi0xIn0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ]
+}

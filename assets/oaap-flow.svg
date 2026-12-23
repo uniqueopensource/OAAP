@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="380" viewBox="0 0 1100 380" role="img" aria-labelledby="title desc">
+<title id="title">OAAP authority lifecycle</title><desc id="desc">A declared tool is granted limited authority. The gateway checks every invocation and emits signed decision and outcome receipts. A held action requires human approval and is evaluated again.</desc>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#94a3b8"/></marker></defs>
+<rect width="1100" height="380" rx="22" fill="#111827"/>
+<g font-family="system-ui,sans-serif" fill="#fff">
+<text x="36" y="45" font-size="28" font-weight="750">OAAP</text><text x="154" y="45" font-size="17" fill="#cbd5e1">Open Agent Authority Protocol</text>
+<text x="36" y="74" font-size="13" fill="#9ca3af">Working draft · Testable reference profile · No certification claim</text>
+<g stroke="#475569" stroke-width="1">
+<rect x="36" y="108" width="224" height="136" rx="12" fill="#1f2937"/>
+<rect x="304" y="108" width="224" height="136" rx="12" fill="#1f2937"/>
+<rect x="572" y="108" width="224" height="136" rx="12" fill="#1f2937"/>
+<rect x="840" y="108" width="224" height="136" rx="12" fill="#1f2937"/>
+</g>
+<g fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#a)"><path d="M268 176 H296"/><path d="M536 176 H564"/><path d="M804 176 H832"/><path d="M684 254 V278"/></g>
+<g font-size="12" font-weight="700" fill="#a5b4fc"><text x="54" y="136">01 / DECLARE</text><text x="322" y="136">02 / GRANT</text><text x="590" y="136">03 / INVOKE</text><text x="858" y="136">04 / RECEIPT</text></g>
+<g font-size="21" font-weight="700"><text x="54" y="169">Capabilities</text><text x="322" y="169">Authority</text><text x="590" y="169">Policy gate</text><text x="858" y="169">Evidence</text></g>
+<g fill="#cbd5e1" font-size="13"><text x="54" y="199">Tool • risk • scope • cost</text><text x="54" y="222">Manifest &amp; schema</text><text x="322" y="199">Principal • agent • budget</text><text x="322" y="222">Expiry &amp; revocation</text><text x="590" y="199">Allow • deny • hold</text><text x="590" y="222">Exact request validation</text><text x="858" y="199">Signed decision + outcome</text><text x="858" y="222">Sequence &amp; checkpoint</text></g>
+<rect x="510" y="286" width="348" height="64" rx="10" fill="#3a2b12" stroke="#b77d28"/>
+<text x="684" y="312" font-size="15" font-weight="750" fill="#fde68a" text-anchor="middle">HUMAN APPROVAL</text><text x="684" y="334" text-anchor="middle" font-size="12" fill="#fde68a">Review exact action · Re-check authority · Timeout denies</text>
+<path d="M866 317 H952 V254" stroke="#94a3b8" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<text x="36" y="320" fill="#6ee7b7" font-size="13" font-weight="700">FAIL CLOSED</text><text x="36" y="342" fill="#cbd5e1" font-size="12">No effect on HOLD or DENY.</text>
+</g></svg>

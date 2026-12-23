@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/compact-token.v0.1.json",
+  "title": "Compact JWS credential syntax only",
+  "type": "string",
+  "pattern": "^[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]{86}$(?![\\s\\S])",
+  "maxLength": 8192,
+  "examples": [
+    "eyJhbGciOiJFZERTQSJ9.eyJzdWIiOiJodW1hbi0xIn0.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ]
+}

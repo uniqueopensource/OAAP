@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/error-response.v0.1.json",
+  "title": "HTTP error response",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "error": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    }
+  },
+  "required": [
+    "error"
+  ],
+  "examples": [
+    {
+      "error": "INVALID_REQUEST"
+    }
+  ]
+}

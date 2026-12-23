@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/delegation-token.v0.1.json",
+  "title": "Decoded delegation JWT claims; cryptographic verification required",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "iss": {
+      "const": "oaap-gateway"
+    },
+    "aud": {
+      "const": "oaap/v1"
+    },
+    "sub": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "act": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sub": {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+        }
+      },
+      "required": [
+        "sub"
+      ]
+    },
+    "jti": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "exp": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/positiveInteger"
+    },
+    "grant_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "scope": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    }
+  },
+  "required": [
+    "iss",
+    "aud",
+    "sub",
+    "act",
+    "jti",
+    "exp",
+    "grant_id",
+    "scope"
+  ],
+  "examples": [
+    {
+      "iss": "oaap-gateway",
+      "aud": "oaap/v1",
+      "sub": "human-1",
+      "act": {
+        "sub": "agent-1"
+      },
+      "jti": "grant-1",
+      "exp": 1798804800,
+      "grant_id": "grant-1",
+      "scope": [
+        "crm.read"
+      ]
+    }
+  ]
+}

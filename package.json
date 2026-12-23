@@ -1,0 +1,17 @@
+{
+  "name": "oaap-workspace",
+  "version": "0.1.0-alpha.1",
+  "private": true,
+  "description": "Open Agent Authority Protocol working draft and reference implementation",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "demo": "python3 examples/crm_demo.py",
+    "conformance": "python3 -m conformance.run",
+    "gateway": "npm --prefix gateway start",
+    "demo:web": "python3 examples/web_demo.py",
+    "check": "bash ops/local_checks.sh"
+  }
+}

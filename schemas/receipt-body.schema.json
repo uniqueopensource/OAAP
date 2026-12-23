@@ -1,0 +1,373 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/receipt-body.v0.1.json",
+  "title": "Signed receipt body",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/version"
+    },
+    "principal": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "agent": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "grant_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "invocation_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "idempotency_key": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "tool": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "data_scope": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "argument_digest": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    },
+    "action_digest": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "correlation_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "decision": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/decision"
+    },
+    "reason": {
+      "enum": [
+        "DENIED_SCOPE",
+        "DENIED_BUDGET",
+        "EXPIRED",
+        "REVOKED",
+        "APPROVAL_TIMEOUT",
+        "ATTENUATION_VIOLATION",
+        "TOOL_NOT_FOUND",
+        "INVALID_ARGUMENTS",
+        "IDEMPOTENCY_CONFLICT",
+        "APPROVAL_REJECTED",
+        "APPROVAL_REQUIRED",
+        "OK",
+        "DRY_RUN",
+        "POLICY_DENIED",
+        "POLICY_UNAVAILABLE"
+      ]
+    },
+    "sequence": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/positiveInteger"
+    },
+    "previous_receipt_id": {
+      "anyOf": [
+        {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+    },
+    "outcome": {
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "UNKNOWN",
+        "SIMULATED"
+      ]
+    },
+    "result_digest": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    },
+    "approver": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "approval_reason_digest": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    }
+  },
+  "required": [
+    "version",
+    "principal",
+    "agent",
+    "grant_id",
+    "invocation_id",
+    "idempotency_key",
+    "tool",
+    "data_scope",
+    "argument_digest",
+    "action_digest",
+    "dry_run",
+    "correlation_id",
+    "decision",
+    "reason",
+    "sequence",
+    "previous_receipt_id",
+    "created_at"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "HOLD"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "APPROVAL_REQUIRED"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "EXPIRE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "APPROVAL_TIMEOUT"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "ALLOW",
+              "APPROVE"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "OK"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "APPROVE"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approver",
+          "approval_reason_digest"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "approval_reason_digest"
+        ]
+      },
+      "then": {
+        "required": [
+          "approver"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "APPROVE",
+              "DENY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "DENY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "enum": [
+              "DENIED_SCOPE",
+              "DENIED_BUDGET",
+              "EXPIRED",
+              "REVOKED",
+              "ATTENUATION_VIOLATION",
+              "TOOL_NOT_FOUND",
+              "INVALID_ARGUMENTS",
+              "IDEMPOTENCY_CONFLICT",
+              "APPROVAL_REJECTED",
+              "POLICY_DENIED",
+              "POLICY_UNAVAILABLE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "SIMULATED"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "DRY_RUN"
+          },
+          "dry_run": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "SUCCEEDED"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "OK"
+          },
+          "dry_run": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "OUTCOME"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "outcome"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "outcome"
+              ]
+            },
+            {
+              "required": [
+                "result_digest"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "SUCCEEDED"
+          }
+        },
+        "required": [
+          "outcome"
+        ]
+      },
+      "then": {},
+      "else": {
+        "not": {
+          "required": [
+            "result_digest"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "sequence": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "previous_receipt_id": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "previous_receipt_id": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "version": "oaap/0.1",
+      "principal": "human-1",
+      "agent": "agent-1",
+      "grant_id": "grant-1",
+      "invocation_id": "invoke-1",
+      "idempotency_key": "operation-1",
+      "tool": "crm.delete",
+      "data_scope": "demo",
+      "argument_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "action_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "dry_run": false,
+      "correlation_id": "workflow-1",
+      "decision": "HOLD",
+      "reason": "APPROVAL_REQUIRED",
+      "sequence": 1,
+      "previous_receipt_id": null,
+      "created_at": "2026-12-22T21:48:00Z"
+    }
+  ]
+}

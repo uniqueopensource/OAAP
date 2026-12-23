@@ -1,0 +1,5 @@
+# Versions used by the local test suite. Not a reviewed transitive production lock.
+cryptography==50.0.0
+jsonschema==4.26.0
+pydantic==2.13.4
+PyYAML==6.0.3

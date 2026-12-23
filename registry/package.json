@@ -1,0 +1,17 @@
+{
+  "name": "@oaap/registry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OAAP draft signed, read-only registry and mirror",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "bin": {"oaap-registry": "./src/cli.mjs"},
+  "exports": "./src/registry.mjs",
+  "scripts": {
+    "fixtures": "node scripts/generate-demo.mjs",
+    "verify": "node src/cli.mjs verify --dir fixtures/demo --trust-key fixtures/demo-trust-key.json",
+    "start": "node src/cli.mjs serve --dir fixtures/demo --trust-key fixtures/demo-trust-key.json",
+    "test": "node --test"
+  }
+}

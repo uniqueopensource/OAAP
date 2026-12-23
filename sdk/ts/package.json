@@ -1,0 +1,40 @@
+{
+  "name": "@uniqueoss/oaap",
+  "version": "0.1.0-alpha.1",
+  "private": false,
+  "description": "OAAP working-draft client and offline receipt verification",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.3",
+    "typescript": "5.8.3"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uniqueopensource/OAAP.git",
+    "directory": "sdk/ts"
+  },
+  "homepage": "https://github.com/uniqueopensource/OAAP/tree/main/sdk/ts",
+  "publishConfig": {
+    "access": "public",
+    "tag": "preview"
+  }
+}

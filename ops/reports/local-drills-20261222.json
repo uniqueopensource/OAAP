@@ -1,0 +1,44 @@
+{
+  "profile": "local-only",
+  "python": "3.12.16",
+  "platform": "Linux",
+  "node": "v24.24.0",
+  "results": [
+    {
+      "mode": "local read-only synthetic workload",
+      "requests": 60,
+      "concurrency": 6,
+      "successes": 60,
+      "elapsed_s": 4.711,
+      "decisions_per_s": 12.74,
+      "latency_ms": {
+        "p50": 318.561,
+        "p95": 1508.179,
+        "p99": 1726.475
+      },
+      "verified_receipts_before_budget_check": 120,
+      "budget_boundary": "DENY",
+      "limitations": "One node, fresh SQLite fixture, new loopback connection per request. Verification excluded from measured interval. Not a throughput/SLA qualification."
+    },
+    {
+      "mode": "local approval-request/process-kill race",
+      "sleep_before_kill_ms": 1,
+      "approval_response_observed_before_restart": false,
+      "persisted_state_after_restart": "HOLD",
+      "delete_outcomes": 1,
+      "verified_receipts": 6,
+      "status": "PASS",
+      "limitations": "Client-side timing race only; no deterministic injection inside DB transaction, no remote tool effects."
+    },
+    {
+      "mode": "local approval-request/process-kill race",
+      "sleep_before_kill_ms": 15,
+      "approval_response_observed_before_restart": false,
+      "persisted_state_after_restart": "HOLD",
+      "delete_outcomes": 1,
+      "verified_receipts": 6,
+      "status": "PASS",
+      "limitations": "Client-side timing race only; no deterministic injection inside DB transaction, no remote tool effects."
+    }
+  ]
+}

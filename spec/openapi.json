@@ -1,0 +1,734 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "OAAP local HTTP reference profile",
+    "version": "0.1.0-draft",
+    "description": "Experimental synthetic CRM profile. Not an external production or OAuth authorization server."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8787",
+      "description": "Development loopback only"
+    }
+  ],
+  "paths": {
+    "/v1/manifest": {
+      "get": {
+        "operationId": "declare",
+        "description": "List the operator-controlled capability manifest.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/authority-manifest.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/keys": {
+      "get": {
+        "operationId": "getKeys",
+        "description": "Discover public receipt keys; discovery alone is not trust.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/key-set.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/grants": {
+      "post": {
+        "operationId": "grant",
+        "description": "Issue a bounded credential; operator only.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/grant-response.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input or unsupported feature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/grant-request.schema.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/invoke": {
+      "post": {
+        "operationId": "invoke",
+        "description": "Evaluate the authenticated action. ALLOW, HOLD, and DENY are structured HTTP 200 outcomes; never retry a terminal denial blindly.",
+        "security": [
+          {
+            "GrantBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/invoke-response.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input or unsupported feature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/invoke-request.schema.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/approvals/{invocation_id}": {
+      "parameters": [
+        {
+          "name": "invocation_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "$ref": "../schemas/common.schema.json#/$defs/id"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "approvalStatus",
+        "description": "Retrieve stored pending action or terminal response.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/approval-status.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No matching resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "resolveApproval",
+        "description": "Resolve exactly the stored action with current authority revalidation.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/invoke-response.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input or unsupported feature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No matching resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/approval-request.schema.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/revoke": {
+      "post": {
+        "operationId": "revoke",
+        "description": "Mark grant revoked; descendants fail current-authority checks.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/revocation-response.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Malformed input or unsupported feature.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No matching resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "../schemas/revocation-request.schema.json"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/receipts": {
+      "get": {
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "../schemas/common.schema.json#/$defs/id"
+            }
+          }
+        ],
+        "operationId": "getReceipts",
+        "description": "Read a principal's chain as administrator. Principal-level access is a future extension.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/receipt-list.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/checkpoints": {
+      "get": {
+        "parameters": [
+          {
+            "name": "principal",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "$ref": "../schemas/common.schema.json#/$defs/id"
+            }
+          }
+        ],
+        "operationId": "getCheckpoint",
+        "description": "Export signed chain-head assertion for independent retention.",
+        "security": [
+          {
+            "AdministratorBearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful protocol response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/checkpoint.schema.json"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credential.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Gateway cannot safely evaluate current authority.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "operationId": "liveness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Process is live",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "const": "ok"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "readiness",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Local readiness status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "ready",
+                        "unavailable"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Authoritative store unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "operationId": "metrics",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Local Prometheus text exposition; protect in production.",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "../schemas/error-response.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "AdministratorBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Separate secret administrator credential; never supplied by an agent."
+      },
+      "GrantBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Gateway-issued Ed25519 signed grant. No DPoP support in this version."
+      }
+    }
+  }
+}

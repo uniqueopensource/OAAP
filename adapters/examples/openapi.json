@@ -1,0 +1,10 @@
+{
+  "openapi":"3.1.0",
+  "info":{"title":"Synthetic CRM API (documentation only)","version":"0.1.0"},
+  "paths":{
+    "/records/{id}":{
+      "get":{"operationId":"crm.read","responses":{"200":{"description":"Record"}}},
+      "delete":{"operationId":"crm.delete","responses":{"200":{"description":"Deleted"}}}
+    }
+  }
+}

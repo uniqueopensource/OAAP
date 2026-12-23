@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/crm-arguments.v0.1.json",
+  "title": "Synthetic CRM adapter arguments",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "record_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    }
+  },
+  "required": [
+    "record_id"
+  ],
+  "examples": [
+    {
+      "record_id": "record-1"
+    }
+  ]
+}

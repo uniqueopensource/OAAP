@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "description": "Post-integration local reference evidence register; component-reported tests. No production gates are satisfied by these states alone.",
+  "features": [
+    {
+      "id": 1,
+      "category": "Core protocol",
+      "feature": "Authority manifest schema",
+      "criterion": "Strict schema, examples, code/manifest parity; invalid capabilities rejected.",
+      "state": "verified-local",
+      "local_evidence": "23 schemas; 113 shape checks and 22 live wire fixtures passed."
+    },
+    {
+      "id": 2,
+      "category": "Core protocol",
+      "feature": "Delegation token format",
+      "criterion": "Verify EdDSA/JWT identity, expiry, audience, issuer and authority against server state; unsupported cnf denied.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed local authority JWT identity checks; unsupported DPoP cnf fails closed."
+    },
+    {
+      "id": 3,
+      "category": "Core protocol",
+      "feature": "Consent object",
+      "criterion": "Principals independently authenticated; exact scope/expiry presented and bound; revocation tested.",
+      "state": "verified-local-partial",
+      "local_evidence": "Strict consent schema, local admin issuer; independent human identity and principal consent workflow missing."
+    },
+    {
+      "id": 4,
+      "category": "Core protocol",
+      "feature": "Policy grammar",
+      "criterion": "Deny-overrides, explicit policy predicates, no implicit allow; test ambiguity and precedence.",
+      "state": "verified-local-partial",
+      "local_evidence": "Registered static tools and deny overrides; full arbitrary rule grammar/limits not complete."
+    },
+    {
+      "id": 5,
+      "category": "Core protocol",
+      "feature": "Budgets",
+      "criterion": "Minor units, currency, per-call/session/day and ancestor ceilings; concurrent boundary tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local single-currency aggregate per-grant and ancestor ceilings; concurrent spend tested. Session/day/currency extension absent."
+    },
+    {
+      "id": 6,
+      "category": "Core protocol",
+      "feature": "Revocation",
+      "criterion": "Revoke token/principal/org; \u22645s across replicas measured under delay/partition; kill switch.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local grant revoke and ancestor checks; \u22645s multi-node and org kill switch unverified."
+    },
+    {
+      "id": 7,
+      "category": "Core protocol",
+      "feature": "Signed receipt format",
+      "criterion": "Canonical bytes, SHA-256 digest, Ed25519/ES256 validation, independent trusted key and negative fixtures.",
+      "state": "verified-local-partial",
+      "local_evidence": "Ed25519 receipts and checkpoint signature tested; optional ES256, external key lifecycle not verified."
+    },
+    {
+      "id": 8,
+      "category": "Core protocol",
+      "feature": "Delegation attenuation",
+      "criterion": "Every child narrows tools/data/budget/expiry; check ancestor status; cycle, widening, tamper tests.",
+      "state": "verified-local",
+      "local_evidence": "Reference conformance attenuation and ancestor revocation tests; gateway test suite."
+    },
+    {
+      "id": 9,
+      "category": "Core protocol",
+      "feature": "Approval escalation",
+      "criterion": "Timeout, secondary approver, expiry denies; distinct auth and replay tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local hold expiry/deny tested; secondary approver escalation absent."
+    },
+    {
+      "id": 10,
+      "category": "Core protocol",
+      "feature": "Human-in-the-loop gate",
+      "criterion": "Hold, authenticated human approve/deny exact action, reason, privacy-safe notification and timeout.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local independent credential role, hold/approve/deny/expiry tests; verified human identity and external notification absent."
+    },
+    {
+      "id": 11,
+      "category": "Core protocol",
+      "feature": "Cross-org trust",
+      "criterion": "Federated key enrollment/rotation, offline trust path, malicious key substitution tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 12,
+      "category": "Core protocol",
+      "feature": "Error taxonomy",
+      "criterion": "Versioned stable machine codes; parity across clients and server; no secrets.",
+      "state": "verified-local-partial",
+      "local_evidence": "Stable local errors and client mappings covered in reference tests; complete cross-adapter taxonomy unverified."
+    },
+    {
+      "id": 13,
+      "category": "Core protocol",
+      "feature": "Transport bindings",
+      "criterion": "Normative HTTP, tested MCP/gRPC/WebSocket interoperability and documented extension profile.",
+      "state": "verified-local-partial",
+      "local_evidence": "HTTP reference verified; adapter tests available; gRPC/WebSocket and full transport parity remain unverified."
+    },
+    {
+      "id": 14,
+      "category": "Core protocol",
+      "feature": "Idempotency",
+      "criterion": "Persist key and original digest per grant; duplicates replay state; conflicts deny; crash/concurrent tests.",
+      "state": "verified-local",
+      "local_evidence": "Reference conformance duplicate/conflicting idempotency; gateway persisted restart tests."
+    },
+    {
+      "id": 15,
+      "category": "Core protocol",
+      "feature": "Receipt acknowledgment/dispute",
+      "criterion": "Principal-authenticated ack, immutable dispute flag, review resolution and offline evidence.",
+      "state": "unassessed"
+    },
+    {
+      "id": 16,
+      "category": "Core protocol",
+      "feature": "Withheld-receipt detection",
+      "criterion": "Sequence and previous link, signed independent head/checkpoint or Merkle proof; withheld-tail and fork tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed local checkpoint and missing suffix detection when expected checkpoint retained. Independent delivery/Merkle distribution absent."
+    },
+    {
+      "id": 17,
+      "category": "Core protocol",
+      "feature": "Risk scoring hook",
+      "criterion": "Trusted external attestation, timeout/invalid source fail-closed; no authority widening.",
+      "state": "unassessed"
+    },
+    {
+      "id": 18,
+      "category": "Core protocol",
+      "feature": "Correlation IDs",
+      "criterion": "Trace linkage gateway-tool-receipt; authenticated request/receipt binding; sanitized logs.",
+      "state": "verified-local-partial",
+      "local_evidence": "Receipt correlation and action digest tested; distributed end-to-end tracing absent."
+    },
+    {
+      "id": 19,
+      "category": "Core protocol",
+      "feature": "Data-boundary enforcement",
+      "criterion": "Trusted adapter maps resource IDs, scope and tenant; adversarial cross-scope requests denied.",
+      "state": "verified-local-partial",
+      "local_evidence": "Synthetic CRM scope boundary tested; real adapter resource mapping and multi-tenant isolation unverified."
+    },
+    {
+      "id": 20,
+      "category": "Core protocol",
+      "feature": "Spec versioning",
+      "criterion": "Immutable versioned URI and schema; reject unsupported revisions; deprecation/extension lifecycle.",
+      "state": "verified-local",
+      "local_evidence": "Versioned local schema URI/strict validation and unsupported versions verified in local checks."
+    },
+    {
+      "id": 21,
+      "category": "Gateway",
+      "feature": "MCP adapter",
+      "criterion": "Intercept tools/call at trusted last boundary; prevent direct privileged route; test denial and execution.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local adapter tests available; end-to-end MCP compatibility and production isolation not established."
+    },
+    {
+      "id": 22,
+      "category": "Gateway",
+      "feature": "OpenAPI adapter",
+      "criterion": "Generate capability mapping with allowlists/argument validation; external call authorization and reconciliation.",
+      "state": "verified-local-partial",
+      "local_evidence": "Adapter tests available; actual external endpoint mapping and reconciliation absent."
+    },
+    {
+      "id": 23,
+      "category": "Gateway",
+      "feature": "gRPC adapter",
+      "criterion": "Unary and streaming enforcement, message-level boundaries; cancellation and unknown outcomes.",
+      "state": "unassessed"
+    },
+    {
+      "id": 24,
+      "category": "Gateway",
+      "feature": "CLI wrapper",
+      "criterion": "No unsafe shell expansion; policy on exact executable/args/workdir; isolation and safe synthetic tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Synthetic wrapper/adapter controls only; production process sandbox and platform parity unverified."
+    },
+    {
+      "id": 25,
+      "category": "Gateway",
+      "feature": "Policy engine",
+      "criterion": "Deterministic rules, deny-overrides, budget accounting, reliable fail-closed state.",
+      "state": "verified-local",
+      "local_evidence": "Local deterministic deny/scope/budget checks; reference conformance and gateway suite."
+    },
+    {
+      "id": 26,
+      "category": "Gateway",
+      "feature": "Receipt signer",
+      "criterion": "Ed25519 and optional ES256 as specified; key IDs, saved trust anchors, rotation/HSM integrations.",
+      "state": "verified-local-partial",
+      "local_evidence": "Separate persistent local Ed25519 keys and verification; rotation/HSM and ES256 absent."
+    },
+    {
+      "id": 27,
+      "category": "Gateway",
+      "feature": "Receipt store",
+      "criterion": "Transactional append-only receipt access, integrity checks, export, retention and restore evidence.",
+      "state": "verified-local-partial",
+      "local_evidence": "Transactional SQLite local validation; controlled retention/export and restore process unverified."
+    },
+    {
+      "id": 28,
+      "category": "Gateway",
+      "feature": "Revocation cache",
+      "criterion": "Revocation push and bounded TTL; \u22645s measured across replicas, partitions fail closed.",
+      "state": "unassessed"
+    },
+    {
+      "id": 29,
+      "category": "Gateway",
+      "feature": "Approval UI",
+      "criterion": "Independent approver auth, exact human-readable action, notifications, approval timeout and anti-replay.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local CRM approval API and web demo real HTTP/CSRF/state integration tested; independent human auth/remote alerts and visual browser test not established."
+    },
+    {
+      "id": 30,
+      "category": "Gateway",
+      "feature": "Audit replay",
+      "criterion": "Reconstruct recorded decisions/effects and state differences without executing tools; unknown outcomes preserved.",
+      "state": "unassessed"
+    },
+    {
+      "id": 31,
+      "category": "Gateway",
+      "feature": "Rate limiting",
+      "criterion": "Per-agent/principal/tool quota, concurrency and abuse checks with low-cardinality metrics.",
+      "state": "verified-local-partial",
+      "local_evidence": "Bounded local rate limiter; per-identity distributed limits unverified."
+    },
+    {
+      "id": 32,
+      "category": "Gateway",
+      "feature": "Circuit breaker",
+      "criterion": "Consecutive failures open circuit, bounded retries, stable upstream unavailable error and recovery.",
+      "state": "unassessed"
+    },
+    {
+      "id": 33,
+      "category": "Gateway",
+      "feature": "Secret injection",
+      "criterion": "Scoped credentials held outside agent context, rotation and leakage tests; adapter allowlist.",
+      "state": "unassessed"
+    },
+    {
+      "id": 34,
+      "category": "Gateway",
+      "feature": "Dry run",
+      "criterion": "Same policy evaluation without effects/debit, receipt marks simulated, no later auto-execution.",
+      "state": "verified-local",
+      "local_evidence": "Conformance dry-run and local outcome tests verify no mutation/debit."
+    },
+    {
+      "id": 35,
+      "category": "Gateway",
+      "feature": "Metrics",
+      "criterion": "Prometheus decision counters, latency/backlog and error metrics; no credentials or unbounded labels.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local Prometheus-format aggregate counters; full latency and backlog instrumentation/qualification unverified."
+    },
+    {
+      "id": 36,
+      "category": "SDK",
+      "feature": "TypeScript SDK",
+      "criterion": "Declared Node versions, typed invoke/verification, zero runtime dependency if promised; package/build/tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "TS tests and build + independent live fixture parity; registry publication not done."
+    },
+    {
+      "id": 37,
+      "category": "SDK",
+      "feature": "Python SDK",
+      "criterion": "Sync/async clients, validated models, verifier and errors; locked declared dependencies and tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Python sync/async and verifier tests + live fixture parity; package distribution not done."
+    },
+    {
+      "id": 38,
+      "category": "SDK",
+      "feature": "Go SDK",
+      "criterion": "Context cancellation, structured errors and verification; independent runtime/fixture tests.",
+      "state": "implemented-unverified",
+      "local_evidence": "Go prototype may be tested separately; no full multi-language functional parity claim."
+    },
+    {
+      "id": 39,
+      "category": "SDK",
+      "feature": "Java SDK",
+      "criterion": "Java client, declared Spring integration and configuration; verifier/fixture parity tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 40,
+      "category": "SDK",
+      "feature": "Rust SDK",
+      "criterion": "Verifier, no_std/WASM as promised, cargo and wasm tests plus safe parser.",
+      "state": "unassessed"
+    },
+    {
+      "id": 41,
+      "category": "SDK",
+      "feature": "Conformance CLI",
+      "criterion": "Profiles L1-L3, command matrix and nonzero failures, reproducible environment/report.",
+      "state": "verified-local-partial",
+      "local_evidence": "Reference conformance 22 PASS, 0 FAIL, 1 NOT_IMPLEMENTED; L1-L3 claims blocked."
+    },
+    {
+      "id": 42,
+      "category": "SDK",
+      "feature": "Test vectors",
+      "criterion": "Versioned canonical JSON/signature and failure corpus; cross-language equality.",
+      "state": "verified-local",
+      "local_evidence": "Cross-language TS/Python fixture tests and shared corpus."
+    },
+    {
+      "id": 43,
+      "category": "SDK",
+      "feature": "Mock gateway",
+      "criterion": "Deterministic synthetic behavior, no real network/tool effects; unit fixture tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 44,
+      "category": "SDK",
+      "feature": "Framework adapters",
+      "criterion": "Actual tested integrations for named SDKs/frameworks; no agent approval impersonation.",
+      "state": "unassessed"
+    },
+    {
+      "id": 45,
+      "category": "SDK",
+      "feature": "MCP proxy",
+      "criterion": "Drop-in supported transport, token/scope validation, direct path prevented; test unmodified client.",
+      "state": "unassessed"
+    },
+    {
+      "id": 46,
+      "category": "SDK",
+      "feature": "CLI scaffolder",
+      "criterion": "Init creates valid manifest/policy/tests without unsafe overwrite or secret generation in source.",
+      "state": "unassessed"
+    },
+    {
+      "id": 47,
+      "category": "SDK",
+      "feature": "VS Code extension",
+      "criterion": "Validated manifest, policy lint and receipt inspector; extension host tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 48,
+      "category": "SDK",
+      "feature": "OpenAPI manifest generator",
+      "criterion": "Strict parse, deterministic mapping and no remote $ref fetch without approval.",
+      "state": "unassessed"
+    },
+    {
+      "id": 49,
+      "category": "SDK",
+      "feature": "Offline receipt verifier library",
+      "criterion": "Pinned trusted key, exact kid, digest/signature/chain validation, cross-language negatives.",
+      "state": "verified-local",
+      "local_evidence": "TS/Python offline trusted Ed25519 verifier and negative fixtures."
+    },
+    {
+      "id": 50,
+      "category": "SDK",
+      "feature": "OAuth migration guide",
+      "criterion": "Document capability mapping, narrower grant semantics, proof-of-possession and examples.",
+      "state": "unassessed"
+    },
+    {
+      "id": 51,
+      "category": "Registry",
+      "feature": "Agent registry",
+      "criterion": "Verified agent identity/manifest/key; no claimed profile without independent report.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed demo agent entry tested; independent publisher/identity attestation absent."
+    },
+    {
+      "id": 52,
+      "category": "Registry",
+      "feature": "Tool registry",
+      "criterion": "Signed capability manifest with risk, scope and approvals; tamper rejection.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed local tool catalog and validation tested; real trust assessment absent."
+    },
+    {
+      "id": 53,
+      "category": "Registry",
+      "feature": "Certification mark",
+      "criterion": "Trademark rules, independent reports, issuer review, revoke/dispute path; no self-certification.",
+      "state": "unassessed"
+    },
+    {
+      "id": 54,
+      "category": "Registry",
+      "feature": "Conformance levels",
+      "criterion": "Versioned, measurable L1-L3 definitions and complete test coverage; no false badges.",
+      "state": "unassessed"
+    },
+    {
+      "id": 55,
+      "category": "Registry",
+      "feature": "Trust signals",
+      "criterion": "Verified publisher/attestation, incident provenance and revocation; stale/tamper tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Registry signature validation; external identity/incident attestation absent."
+    },
+    {
+      "id": 56,
+      "category": "Registry",
+      "feature": "Registry API",
+      "criterion": "Validate GET agent ID/tool filter, safe paths and signed entries; HTTP tests.",
+      "state": "verified-local",
+      "local_evidence": "Signed local registry HTTP endpoint tests (11 registry cases)."
+    },
+    {
+      "id": 57,
+      "category": "Registry",
+      "feature": "Signed manifests",
+      "criterion": "Verify trusted publisher key and canonical bytes, reject altered or unknown-kid content.",
+      "state": "verified-local",
+      "local_evidence": "Signed registry fixture and tampering tests."
+    },
+    {
+      "id": 58,
+      "category": "Registry",
+      "feature": "Deprecation policy",
+      "criterion": "Versioned deprecated/sunset/migration fields, signed and surfaced; enforce freshness.",
+      "state": "verified-local-partial",
+      "local_evidence": "Registry deprecation metadata; independent freshness and governance review pending."
+    },
+    {
+      "id": 59,
+      "category": "Registry",
+      "feature": "Namespace governance",
+      "criterion": "Enrollment, collision/confusable checks, publisher dispute/appeal and transfer.",
+      "state": "unassessed"
+    },
+    {
+      "id": 60,
+      "category": "Registry",
+      "feature": "Registry mirror",
+      "criterion": "Self-host, signed snapshot and pin trusted digest; verify mirror freshness/rollback.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed local mirror/export/validation tests; independent production distribution not established."
+    },
+    {
+      "id": 61,
+      "category": "Security",
+      "feature": "STRIDE threat model",
+      "criterion": "Publish reviewed per-component threat model with owners and verification gates.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 62,
+      "category": "Security",
+      "feature": "Key management",
+      "criterion": "Separate keys, secure storage, rotation \u226490d, historic validation and compromise drill.",
+      "state": "unassessed"
+    },
+    {
+      "id": 63,
+      "category": "Security",
+      "feature": "DPoP binding",
+      "criterion": "RFC 9449 sender-constrained token, htm/htu/iat/jti/ath, replay and nonce behavior; reject fallback.",
+      "state": "implemented-unverified",
+      "local_evidence": "Unsupported DPoP confirmation claim rejected; DPoP implementation not present."
+    },
+    {
+      "id": 64,
+      "category": "Security",
+      "feature": "Replay protection",
+      "criterion": "Nonce/timestamp windows, persistent idempotency and sequence tests across process/node.",
+      "state": "verified-local-partial",
+      "local_evidence": "Persistent idempotency and replay checks in local fixture; cross-node nonce/DPoP absent."
+    },
+    {
+      "id": 65,
+      "category": "Security",
+      "feature": "PII redaction",
+      "criterion": "Minimized exports, original signed body remains immutable, proof mechanism and leakage tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 66,
+      "category": "Security",
+      "feature": "Data retention",
+      "criterion": "Controlled per-principal retention and verifiable linked deletion evidence; recovery/privacy conflict review.",
+      "state": "unassessed"
+    },
+    {
+      "id": 67,
+      "category": "Security",
+      "feature": "SBOM",
+      "criterion": "CycloneDX for each actual binary/package/container and transitive dependency; scan and archive.",
+      "state": "implemented-unverified",
+      "local_evidence": "Local CycloneDX npm lockfile inventory mechanism; actual artifact SBOMs/independent review not complete."
+    },
+    {
+      "id": 68,
+      "category": "Security",
+      "feature": "Supply-chain attestation",
+      "criterion": "Sign artifact/SBOM/provenance via pinned release identity; verify exact digest and bundle.",
+      "state": "unassessed"
+    },
+    {
+      "id": 69,
+      "category": "Security",
+      "feature": "Vulnerability disclosure",
+      "criterion": "Verified private intake, practical 90-day policy, report and response drill.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 70,
+      "category": "Security",
+      "feature": "Penetration test",
+      "criterion": "Independent scoped assessment, report summary approved, critical findings remediated/retested.",
+      "state": "unassessed"
+    },
+    {
+      "id": 71,
+      "category": "Security",
+      "feature": "Compliance mapping",
+      "criterion": "Evidence-based mapping and review of SOC 2/ISO 27001/GDPR where relevant; no certification claim.",
+      "state": "unassessed"
+    },
+    {
+      "id": 72,
+      "category": "Security",
+      "feature": "Audit export",
+      "criterion": "CSV/JSONL to SIEM with schema fidelity, tenant controls and redaction verification.",
+      "state": "unassessed"
+    },
+    {
+      "id": 73,
+      "category": "Security",
+      "feature": "Tamper evidence",
+      "criterion": "Signature/chain plus independently retained authenticated head; test prefix/suffix/fork detection.",
+      "state": "verified-local-partial",
+      "local_evidence": "Signed chain and retained head/truncation tests local; independent checkpoint service and distribution absent."
+    },
+    {
+      "id": 74,
+      "category": "Security",
+      "feature": "Zero-trust posture",
+      "criterion": "Least privilege and authenticated service identities, no unmediated credentials; independent assessment.",
+      "state": "unassessed"
+    },
+    {
+      "id": 75,
+      "category": "Security",
+      "feature": "Incident plan",
+      "criterion": "Operational revocation/kill-switch, containment, preserve evidence, post-mortem rehearsal.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 76,
+      "category": "Governance",
+      "feature": "SEP process",
+      "criterion": "Published accountable proposal lifecycle; review evidence for first actual merged SEP.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 77,
+      "category": "Governance",
+      "feature": "Maintainer tiers",
+      "criterion": "Consenting named tiers, criteria, access lifecycle and independent approvers.",
+      "state": "unassessed"
+    },
+    {
+      "id": 78,
+      "category": "Governance",
+      "feature": "Working groups",
+      "criterion": "Staffed and chartered Policy/SDK/Registry/Security/Adoption groups with tracking.",
+      "state": "unassessed"
+    },
+    {
+      "id": 79,
+      "category": "Governance",
+      "feature": "Public meeting notes",
+      "criterion": "Real bi-weekly agenda and signed-off notes; no fabricated records.",
+      "state": "unassessed"
+    },
+    {
+      "id": 80,
+      "category": "Governance",
+      "feature": "Contributor ladder",
+      "criterion": "Published criteria, actual consented roles, transparent review and access removal.",
+      "state": "unassessed"
+    },
+    {
+      "id": 81,
+      "category": "Governance",
+      "feature": "Charter",
+      "criterion": "Public reviewed scope, non-goals and neutral stewardship commitment.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 82,
+      "category": "Governance",
+      "feature": "Code of conduct",
+      "criterion": "Properly attributed covenant, verified reporting, trained enforcement and appeals.",
+      "state": "unassessed"
+    },
+    {
+      "id": 83,
+      "category": "Governance",
+      "feature": "License",
+      "criterion": "Rights confirmed, Apache-2.0 code plus CC BY 4.0 spec if selected; notices and dependency review.",
+      "state": "unassessed"
+    },
+    {
+      "id": 84,
+      "category": "Governance",
+      "feature": "Foundation blueprint",
+      "criterion": "Eligibility/governance and rights review; actual foundation acceptance before claiming affiliation.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 85,
+      "category": "Governance",
+      "feature": "Adopter program",
+      "criterion": "Consent of real partners, integration evidence, permission for public case studies and feedback.",
+      "state": "unassessed"
+    },
+    {
+      "id": 86,
+      "category": "Operations",
+      "feature": "Structured logs",
+      "criterion": "Redacted JSON with correlation/receipt/decision; rotating retention; no raw secrets or args.",
+      "state": "unassessed"
+    },
+    {
+      "id": 87,
+      "category": "Operations",
+      "feature": "Metrics",
+      "criterion": "Decision rate, p99, denial and backlog; reproducible collection and saturation tests.",
+      "state": "unassessed"
+    },
+    {
+      "id": 88,
+      "category": "Operations",
+      "feature": "Tracing",
+      "criterion": "OpenTelemetry trusted-boundary spans, redaction, sampling, trace ID propagation.",
+      "state": "unassessed"
+    },
+    {
+      "id": 89,
+      "category": "Operations",
+      "feature": "Health endpoints",
+      "criterion": "Readiness verifies policy store; health and metrics endpoints protected as appropriate.",
+      "state": "verified-local-partial",
+      "local_evidence": "Loopback health/readiness/metrics implemented; production control plane limiting unverified."
+    },
+    {
+      "id": 90,
+      "category": "Operations",
+      "feature": "Graceful degradation",
+      "criterion": "Policy/store timeout or failure blocks consequential calls; safe consistent state; test outage.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local store errors fail closed; distributed outage evidence pending."
+    },
+    {
+      "id": 91,
+      "category": "Operations",
+      "feature": "Backup/restore",
+      "criterion": "Consistent encrypted snapshot incl SQLite WAL handling, trust/key continuity and isolated restore rehearsal.",
+      "state": "unassessed"
+    },
+    {
+      "id": 92,
+      "category": "Operations",
+      "feature": "Load testing",
+      "criterion": "Synthetic k6/Locust or equivalent local benchmark; measure \u22651k decisions/s/node goal under stated workload.",
+      "state": "verified-local-partial",
+      "local_evidence": "60 synthetic reads, concurrency 6, 60/60 success, 120 verified receipts, budget stop; 12.74 decisions/s and p99 1,726.475ms in shared test environment. 1k/s target not met or qualified."
+    },
+    {
+      "id": 93,
+      "category": "Operations",
+      "feature": "Chaos testing",
+      "criterion": "Controlled process kill during invoke, restart, receipt continuity, duplicate guard; external outcome UNKNOWN tests.",
+      "state": "verified-local-partial",
+      "local_evidence": "Two client-side approval/process-kill races passed; both persisted HOLD at restart; one delete outcome after explicit synthetic recovery and repeated approval. No deterministic transaction cutpoint or remote effect."
+    },
+    {
+      "id": 94,
+      "category": "Operations",
+      "feature": "Upgrade path",
+      "criterion": "Version compatibility, migration, staged upgrade/rollback and historic verification; replicated test.",
+      "state": "unassessed"
+    },
+    {
+      "id": 95,
+      "category": "Operations",
+      "feature": "Runbooks",
+      "criterion": "Revocation, key rotation, restore, incident/registry outage; rehearsal evidence and owners.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 96,
+      "category": "Adoption",
+      "feature": "Five-minute quickstart",
+      "criterion": "Fresh isolated install/run with reproducible elapsed time; npx only after package verified.",
+      "state": "verified-local-partial",
+      "local_evidence": "Local terminal quickstart verified; clean machine npx five-minute test not established."
+    },
+    {
+      "id": 97,
+      "category": "Adoption",
+      "feature": "Demo gallery",
+      "criterion": "Safe local synthetic email/CRM/payment/code scenarios, approvals/denials and no real actions.",
+      "state": "verified-local-partial",
+      "local_evidence": "Synthetic CRM terminal demo tested; fully tested multi-tool gallery absent."
+    },
+    {
+      "id": 98,
+      "category": "Adoption",
+      "feature": "Comparison matrix",
+      "criterion": "Primary-source accurate GAP/AAT/HDP/OAuth/MCP comparison; explicitly unverified RAMP identity.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 99,
+      "category": "Adoption",
+      "feature": "Design partner kit",
+      "criterion": "Policy templates, checklist, honest security questionnaire, consent and evidence plan.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    },
+    {
+      "id": 100,
+      "category": "Adoption",
+      "feature": "Public roadmap",
+      "criterion": "Versioned milestone and evidence tracker plus real public repository/issues when authorized.",
+      "state": "draft",
+      "local_evidence": "Working governance/operations document or template drafted; independent review and real operating evidence pending."
+    }
+  ]
+}

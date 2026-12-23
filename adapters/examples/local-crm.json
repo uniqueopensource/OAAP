@@ -1,0 +1,23 @@
+{
+  "version": "oaap/0.1",
+  "mappings": [
+    {
+      "name": "crm_read",
+      "tool": "crm.read",
+      "data_scope": "demo",
+      "risk": "low",
+      "cost_minor": 1,
+      "currency": "USD",
+      "approval_required": false
+    },
+    {
+      "name": "crm_delete",
+      "tool": "crm.delete",
+      "data_scope": "demo",
+      "risk": "high",
+      "cost_minor": 5,
+      "currency": "USD",
+      "approval_required": true
+    }
+  ]
+}

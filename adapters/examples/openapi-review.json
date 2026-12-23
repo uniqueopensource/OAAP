@@ -1,0 +1,4 @@
+{
+  "GET /records/{id}":{"data_scopes":["demo"],"risk":"low","cost_minor":1,"currency":"USD","approval_required":false},
+  "DELETE /records/{id}":{"data_scopes":["demo"],"risk":"high","cost_minor":5,"currency":"USD","approval_required":true}
+}

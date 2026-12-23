@@ -1,0 +1,19 @@
+{
+  "name": "@uniqueoss/oaap-adapters",
+  "version": "0.1.0",
+  "description": "Local authority gateway adapters for the OAAP working draft",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "oaap-adapter": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs && python3 test/openapi.test.py",
+    "mcp": "node src/cli.mjs mcp",
+    "test:integration": "node --experimental-strip-types --test test/real-gateway.integration.mjs"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/authority-manifest.v0.1.json",
+  "title": "Authority manifest (reference profile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/version"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tool": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+          },
+          "description": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/text"
+          },
+          "data_scopes": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+          },
+          "risk": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "cost_minor": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+          },
+          "currency": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/currency"
+          },
+          "approval_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "tool",
+          "description",
+          "data_scopes",
+          "risk",
+          "cost_minor",
+          "currency",
+          "approval_required"
+        ]
+      },
+      "maxItems": 128
+    }
+  },
+  "required": [
+    "version",
+    "capabilities"
+  ],
+  "examples": [
+    {
+      "version": "oaap/0.1",
+      "capabilities": [
+        {
+          "tool": "crm.read",
+          "description": "Read synthetic CRM record",
+          "data_scopes": [
+            "demo"
+          ],
+          "risk": "low",
+          "cost_minor": 1,
+          "currency": "USD",
+          "approval_required": false
+        },
+        {
+          "tool": "crm.delete",
+          "description": "Delete synthetic CRM record",
+          "data_scopes": [
+            "demo"
+          ],
+          "risk": "high",
+          "cost_minor": 5,
+          "currency": "USD",
+          "approval_required": true
+        }
+      ]
+    }
+  ]
+}

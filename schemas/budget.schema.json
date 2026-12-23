@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/budget.v0.1.json",
+  "title": "Policy budget shape (roadmap; grant-wide budget is current profile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "currency": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/currency"
+    },
+    "per_call_minor": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    },
+    "per_session_minor": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    },
+    "per_day_minor": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    }
+  },
+  "required": [
+    "currency",
+    "per_call_minor",
+    "per_session_minor",
+    "per_day_minor"
+  ],
+  "examples": [
+    {
+      "currency": "USD",
+      "per_call_minor": 5,
+      "per_session_minor": 20,
+      "per_day_minor": 50
+    }
+  ]
+}

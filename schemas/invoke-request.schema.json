@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/invoke-request.v0.1.json",
+  "title": "Invocation request (synthetic CRM profile)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tool": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "data_scope": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "arguments": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/jsonValue"
+      }
+    },
+    "idempotency_key": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "correlation_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "dry_run": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "tool",
+    "data_scope",
+    "arguments",
+    "idempotency_key",
+    "correlation_id"
+  ],
+  "examples": [
+    {
+      "tool": "crm.delete",
+      "data_scope": "demo",
+      "arguments": {
+        "record_id": "record-1"
+      },
+      "idempotency_key": "operation-1",
+      "correlation_id": "workflow-1"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/key-set.v0.1.json",
+  "title": "Public verification keys (no private key material)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kty": {
+            "const": "OKP"
+          },
+          "crv": {
+            "const": "Ed25519"
+          },
+          "x": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/jkt"
+          },
+          "kid": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+          }
+        },
+        "required": [
+          "kty",
+          "crv",
+          "x",
+          "kid"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 128
+    }
+  },
+  "required": [
+    "keys"
+  ],
+  "examples": [
+    {
+      "keys": [
+        {
+          "kty": "OKP",
+          "crv": "Ed25519",
+          "x": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "kid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        }
+      ]
+    }
+  ]
+}

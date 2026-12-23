@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/revocation-response.v0.1.json",
+  "title": "Revocation acknowledgement",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "grant_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "revoked": {
+      "const": true
+    }
+  },
+  "required": [
+    "grant_id",
+    "revoked"
+  ],
+  "examples": [
+    {
+      "grant_id": "grant-1",
+      "revoked": true
+    }
+  ]
+}

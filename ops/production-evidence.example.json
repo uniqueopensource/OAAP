@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "profile": "full-production",
+  "version": "0.1.0",
+  "source_artifact": {"path": "REPLACE-WITH-RELEASE-SOURCE.tar.gz", "sha256": null},
+  "reviewers": [],
+  "features": [],
+  "ship_gates": {}
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/checkpoint.v0.1.json",
+  "title": "Independent signed chain checkpoint (example is structural, not signed)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "body": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/checkpoint-body.v0.1.json"
+    },
+    "checkpoint_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    },
+    "kid": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+    },
+    "signature": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/signature"
+    }
+  },
+  "required": [
+    "body",
+    "checkpoint_id",
+    "kid",
+    "signature"
+  ],
+  "examples": [
+    {
+      "body": {
+        "version": "oaap/0.1",
+        "principal": "human-1",
+        "sequence": 1,
+        "head_receipt_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "issued_at": "2026-12-22T21:48:00Z"
+      },
+      "checkpoint_id": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "kid": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "signature": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ]
+}

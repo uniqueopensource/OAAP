@@ -1,0 +1,7 @@
+# OAAP Python SDK (local working draft)
+
+Use Python 3.11+ and install locally with `python -m pip install -e .`; runtime dependencies are pinned Pydantic and cryptography. Run tests from this directory: `python -m unittest discover -s tests -v`.
+
+Strict Pydantic request and response shapes, independent Ed25519 receipt verification and chain checkpoints, distinct grant-token and admin clients, plus async wrappers using standard-library thread offloading. Never automatically retry or forward credentials through redirects. Async cancellation does not guarantee an invocation was canceled server-side. A network failure can leave an uncertain result. A valid receipt verifies recorded evidence, not the physical truth of its outcome. Key discovery is not trusted-key provisioning. DPoP proof generation and key rotation are not yet implemented here. No conformance claim.
+
+Use `verify_action(receipt, pinned_key, original_invocation)` for signature plus exact normalized request binding; independently compare principal, agent and grant ID. When present, compare `digest(result)` with the signed outcome digest. `admin.checkpoint(principal)` returns a signed head envelope and `verify_checkpoint` validates its domain-separated signature to produce a checkpoint suitable for retaining independently of the gateway. Without an externally held expected head, a valid chain cannot detect omitted tail receipts. Key IDs are SHA-256 fingerprints of DER SPKI public keys. Strict wire JSON rejects duplicate names, malformed Unicode, unsafe numbers and noninteger lexical forms.

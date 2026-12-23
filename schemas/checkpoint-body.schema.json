@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/checkpoint-body.v0.1.json",
+  "title": "Signed chain checkpoint body",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/version"
+    },
+    "principal": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "sequence": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    },
+    "head_receipt_id": {
+      "anyOf": [
+        {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "issued_at": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+    }
+  },
+  "required": [
+    "version",
+    "principal",
+    "sequence",
+    "head_receipt_id",
+    "issued_at"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sequence": {
+            "const": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "head_receipt_id": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "head_receipt_id": {
+            "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/sha256"
+          }
+        }
+      }
+    }
+  ],
+  "examples": [
+    {
+      "version": "oaap/0.1",
+      "principal": "human-1",
+      "sequence": 1,
+      "head_receipt_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "issued_at": "2026-12-22T21:48:00Z"
+    }
+  ]
+}

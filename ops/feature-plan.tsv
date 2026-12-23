@@ -1,0 +1,100 @@
+1	Core protocol	Authority manifest schema	Strict schema, examples, code/manifest parity; invalid capabilities rejected.
+2	Core protocol	Delegation token format	Verify EdDSA/JWT identity, expiry, audience, issuer and authority against server state; unsupported cnf denied.
+3	Core protocol	Consent object	Principals independently authenticated; exact scope/expiry presented and bound; revocation tested.
+4	Core protocol	Policy grammar	Deny-overrides, explicit policy predicates, no implicit allow; test ambiguity and precedence.
+5	Core protocol	Budgets	Minor units, currency, per-call/session/day and ancestor ceilings; concurrent boundary tests.
+6	Core protocol	Revocation	Revoke token/principal/org; ≤5s across replicas measured under delay/partition; kill switch.
+7	Core protocol	Signed receipt format	Canonical bytes, SHA-256 digest, Ed25519/ES256 validation, independent trusted key and negative fixtures.
+8	Core protocol	Delegation attenuation	Every child narrows tools/data/budget/expiry; check ancestor status; cycle, widening, tamper tests.
+9	Core protocol	Approval escalation	Timeout, secondary approver, expiry denies; distinct auth and replay tests.
+10	Core protocol	Human-in-the-loop gate	Hold, authenticated human approve/deny exact action, reason, privacy-safe notification and timeout.
+11	Core protocol	Cross-org trust	Federated key enrollment/rotation, offline trust path, malicious key substitution tests.
+12	Core protocol	Error taxonomy	Versioned stable machine codes; parity across clients and server; no secrets.
+13	Core protocol	Transport bindings	Normative HTTP, tested MCP/gRPC/WebSocket interoperability and documented extension profile.
+14	Core protocol	Idempotency	Persist key and original digest per grant; duplicates replay state; conflicts deny; crash/concurrent tests.
+15	Core protocol	Receipt acknowledgment/dispute	Principal-authenticated ack, immutable dispute flag, review resolution and offline evidence.
+16	Core protocol	Withheld-receipt detection	Sequence and previous link, signed independent head/checkpoint or Merkle proof; withheld-tail and fork tests.
+17	Core protocol	Risk scoring hook	Trusted external attestation, timeout/invalid source fail-closed; no authority widening.
+18	Core protocol	Correlation IDs	Trace linkage gateway-tool-receipt; authenticated request/receipt binding; sanitized logs.
+19	Core protocol	Data-boundary enforcement	Trusted adapter maps resource IDs, scope and tenant; adversarial cross-scope requests denied.
+20	Core protocol	Spec versioning	Immutable versioned URI and schema; reject unsupported revisions; deprecation/extension lifecycle.
+21	Gateway	MCP adapter	Intercept tools/call at trusted last boundary; prevent direct privileged route; test denial and execution.
+22	Gateway	OpenAPI adapter	Generate capability mapping with allowlists/argument validation; external call authorization and reconciliation.
+23	Gateway	gRPC adapter	Unary and streaming enforcement, message-level boundaries; cancellation and unknown outcomes.
+24	Gateway	CLI wrapper	No unsafe shell expansion; policy on exact executable/args/workdir; isolation and safe synthetic tests.
+25	Gateway	Policy engine	Deterministic rules, deny-overrides, budget accounting, reliable fail-closed state.
+26	Gateway	Receipt signer	Ed25519 and optional ES256 as specified; key IDs, saved trust anchors, rotation/HSM integrations.
+27	Gateway	Receipt store	Transactional append-only receipt access, integrity checks, export, retention and restore evidence.
+28	Gateway	Revocation cache	Revocation push and bounded TTL; ≤5s measured across replicas, partitions fail closed.
+29	Gateway	Approval UI	Independent approver auth, exact human-readable action, notifications, approval timeout and anti-replay.
+30	Gateway	Audit replay	Reconstruct recorded decisions/effects and state differences without executing tools; unknown outcomes preserved.
+31	Gateway	Rate limiting	Per-agent/principal/tool quota, concurrency and abuse checks with low-cardinality metrics.
+32	Gateway	Circuit breaker	Consecutive failures open circuit, bounded retries, stable upstream unavailable error and recovery.
+33	Gateway	Secret injection	Scoped credentials held outside agent context, rotation and leakage tests; adapter allowlist.
+34	Gateway	Dry run	Same policy evaluation without effects/debit, receipt marks simulated, no later auto-execution.
+35	Gateway	Metrics	Prometheus decision counters, latency/backlog and error metrics; no credentials or unbounded labels.
+36	SDK	TypeScript SDK	Declared Node versions, typed invoke/verification, zero runtime dependency if promised; package/build/tests.
+37	SDK	Python SDK	Sync/async clients, validated models, verifier and errors; locked declared dependencies and tests.
+38	SDK	Go SDK	Context cancellation, structured errors and verification; independent runtime/fixture tests.
+39	SDK	Java SDK	Java client, declared Spring integration and configuration; verifier/fixture parity tests.
+40	SDK	Rust SDK	Verifier, no_std/WASM as promised, cargo and wasm tests plus safe parser.
+41	SDK	Conformance CLI	Profiles L1-L3, command matrix and nonzero failures, reproducible environment/report.
+42	SDK	Test vectors	Versioned canonical JSON/signature and failure corpus; cross-language equality.
+43	SDK	Mock gateway	Deterministic synthetic behavior, no real network/tool effects; unit fixture tests.
+44	SDK	Framework adapters	Actual tested integrations for named SDKs/frameworks; no agent approval impersonation.
+45	SDK	MCP proxy	Drop-in supported transport, token/scope validation, direct path prevented; test unmodified client.
+46	SDK	CLI scaffolder	Init creates valid manifest/policy/tests without unsafe overwrite or secret generation in source.
+47	SDK	VS Code extension	Validated manifest, policy lint and receipt inspector; extension host tests.
+48	SDK	OpenAPI manifest generator	Strict parse, deterministic mapping and no remote $ref fetch without approval.
+49	SDK	Offline receipt verifier library	Pinned trusted key, exact kid, digest/signature/chain validation, cross-language negatives.
+50	SDK	OAuth migration guide	Document capability mapping, narrower grant semantics, proof-of-possession and examples.
+51	Registry	Agent registry	Verified agent identity/manifest/key; no claimed profile without independent report.
+52	Registry	Tool registry	Signed capability manifest with risk, scope and approvals; tamper rejection.
+53	Registry	Certification mark	Trademark rules, independent reports, issuer review, revoke/dispute path; no self-certification.
+54	Registry	Conformance levels	Versioned, measurable L1-L3 definitions and complete test coverage; no false badges.
+55	Registry	Trust signals	Verified publisher/attestation, incident provenance and revocation; stale/tamper tests.
+56	Registry	Registry API	Validate GET agent ID/tool filter, safe paths and signed entries; HTTP tests.
+57	Registry	Signed manifests	Verify trusted publisher key and canonical bytes, reject altered or unknown-kid content.
+58	Registry	Deprecation policy	Versioned deprecated/sunset/migration fields, signed and surfaced; enforce freshness.
+59	Registry	Namespace governance	Enrollment, collision/confusable checks, publisher dispute/appeal and transfer.
+60	Registry	Registry mirror	Self-host, signed snapshot and pin trusted digest; verify mirror freshness/rollback.
+61	Security	STRIDE threat model	Publish reviewed per-component threat model with owners and verification gates.
+62	Security	Key management	Separate keys, secure storage, rotation ≤90d, historic validation and compromise drill.
+63	Security	DPoP binding	RFC 9449 sender-constrained token, htm/htu/iat/jti/ath, replay and nonce behavior; reject fallback.
+64	Security	Replay protection	Nonce/timestamp windows, persistent idempotency and sequence tests across process/node.
+65	Security	PII redaction	Minimized exports, original signed body remains immutable, proof mechanism and leakage tests.
+66	Security	Data retention	Controlled per-principal retention and verifiable linked deletion evidence; recovery/privacy conflict review.
+67	Security	SBOM	CycloneDX for each actual binary/package/container and transitive dependency; scan and archive.
+68	Security	Supply-chain attestation	Sign artifact/SBOM/provenance via pinned release identity; verify exact digest and bundle.
+69	Security	Vulnerability disclosure	Verified private intake, practical 90-day policy, report and response drill.
+70	Security	Penetration test	Independent scoped assessment, report summary approved, critical findings remediated/retested.
+71	Security	Compliance mapping	Evidence-based mapping and review of SOC 2/ISO 27001/GDPR where relevant; no certification claim.
+72	Security	Audit export	CSV/JSONL to SIEM with schema fidelity, tenant controls and redaction verification.
+73	Security	Tamper evidence	Signature/chain plus independently retained authenticated head; test prefix/suffix/fork detection.
+74	Security	Zero-trust posture	Least privilege and authenticated service identities, no unmediated credentials; independent assessment.
+75	Security	Incident plan	Operational revocation/kill-switch, containment, preserve evidence, post-mortem rehearsal.
+76	Governance	SEP process	Published accountable proposal lifecycle; review evidence for first actual merged SEP.
+77	Governance	Maintainer tiers	Consenting named tiers, criteria, access lifecycle and independent approvers.
+78	Governance	Working groups	Staffed and chartered Policy/SDK/Registry/Security/Adoption groups with tracking.
+79	Governance	Public meeting notes	Real bi-weekly agenda and signed-off notes; no fabricated records.
+80	Governance	Contributor ladder	Published criteria, actual consented roles, transparent review and access removal.
+81	Governance	Charter	Public reviewed scope, non-goals and neutral stewardship commitment.
+82	Governance	Code of conduct	Properly attributed covenant, verified reporting, trained enforcement and appeals.
+83	Governance	License	Rights confirmed, Apache-2.0 code plus CC BY 4.0 spec if selected; notices and dependency review.
+84	Governance	Foundation blueprint	Eligibility/governance and rights review; actual foundation acceptance before claiming affiliation.
+85	Governance	Adopter program	Consent of real partners, integration evidence, permission for public case studies and feedback.
+86	Operations	Structured logs	Redacted JSON with correlation/receipt/decision; rotating retention; no raw secrets or args.
+87	Operations	Metrics	Decision rate, p99, denial and backlog; reproducible collection and saturation tests.
+88	Operations	Tracing	OpenTelemetry trusted-boundary spans, redaction, sampling, trace ID propagation.
+89	Operations	Health endpoints	Readiness verifies policy store; health and metrics endpoints protected as appropriate.
+90	Operations	Graceful degradation	Policy/store timeout or failure blocks consequential calls; safe consistent state; test outage.
+91	Operations	Backup/restore	Consistent encrypted snapshot incl SQLite WAL handling, trust/key continuity and isolated restore rehearsal.
+92	Operations	Load testing	Synthetic k6/Locust or equivalent local benchmark; measure ≥1k decisions/s/node goal under stated workload.
+93	Operations	Chaos testing	Controlled process kill during invoke, restart, receipt continuity, duplicate guard; external outcome UNKNOWN tests.
+94	Operations	Upgrade path	Version compatibility, migration, staged upgrade/rollback and historic verification; replicated test.
+95	Operations	Runbooks	Revocation, key rotation, restore, incident/registry outage; rehearsal evidence and owners.
+96	Adoption	Five-minute quickstart	Fresh isolated install/run with reproducible elapsed time; npx only after package verified.
+97	Adoption	Demo gallery	Safe local synthetic email/CRM/payment/code scenarios, approvals/denials and no real actions.
+98	Adoption	Comparison matrix	Primary-source accurate GAP/AAT/HDP/OAuth/MCP comparison; explicitly unverified RAMP identity.
+99	Adoption	Design partner kit	Policy templates, checklist, honest security questionnaire, consent and evidence plan.
+100	Adoption	Public roadmap	Versioned milestone and evidence tracker plus real public repository/issues when authorized.

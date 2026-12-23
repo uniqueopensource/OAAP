@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/grant-request.v0.1.json",
+  "title": "Grant issuance request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "principal": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "agent": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "tools": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "data_scopes": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "expires_at": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+    },
+    "budget_minor": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/safeInteger"
+    },
+    "currency": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/currency"
+    },
+    "parent_grant_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    }
+  },
+  "required": [
+    "principal",
+    "agent",
+    "tools",
+    "data_scopes",
+    "expires_at",
+    "budget_minor",
+    "currency"
+  ],
+  "examples": [
+    {
+      "principal": "human-1",
+      "agent": "agent-1",
+      "tools": [
+        "crm.read",
+        "crm.delete"
+      ],
+      "data_scopes": [
+        "demo"
+      ],
+      "expires_at": "2027-01-01T12:00:00Z",
+      "budget_minor": 20,
+      "currency": "USD"
+    }
+  ]
+}

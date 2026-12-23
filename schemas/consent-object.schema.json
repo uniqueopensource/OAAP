@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/consent-object.v0.1.json",
+  "title": "Portable consent statement (future transport; not a credential)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "consent_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "display": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/text"
+    },
+    "grant": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/grant-request.v0.1.json"
+    },
+    "revocable": {
+      "const": true
+    },
+    "approval_required": {
+      "type": "array",
+      "items": {
+        "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "consent_id",
+    "display",
+    "grant",
+    "revocable",
+    "approval_required"
+  ],
+  "examples": [
+    {
+      "consent_id": "consent-1",
+      "display": "Allow agent-1 to read and request approval for deletion in the synthetic demo.",
+      "grant": {
+        "principal": "human-1",
+        "agent": "agent-1",
+        "tools": [
+          "crm.read",
+          "crm.delete"
+        ],
+        "data_scopes": [
+          "demo"
+        ],
+        "expires_at": "2027-01-01T12:00:00Z",
+        "budget_minor": 20,
+        "currency": "USD"
+      },
+      "revocable": true,
+      "approval_required": [
+        "crm.delete"
+      ]
+    }
+  ]
+}

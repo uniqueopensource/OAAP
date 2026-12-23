@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/receipt-list.v0.1.json",
+  "title": "Administrator receipt export",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://uniqueoss.com/oaap/schemas/receipt.v0.1.json"
+      }
+    }
+  },
+  "required": [
+    "receipts"
+  ],
+  "examples": [
+    {
+      "receipts": []
+    }
+  ]
+}

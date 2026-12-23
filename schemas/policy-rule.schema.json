@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://uniqueoss.com/oaap/schemas/policy-rule.v0.1.json",
+  "title": "Policy rule grammar (portable configuration extension; not an HTTP API)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rule_id": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/id"
+    },
+    "effect": {
+      "enum": [
+        "allow",
+        "deny",
+        "require_approval"
+      ]
+    },
+    "tools": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "data_scopes": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/ids"
+    },
+    "risk_levels": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "budget": {
+      "$ref": "https://uniqueoss.com/oaap/schemas/budget.v0.1.json"
+    },
+    "time_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "not_before": {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+        },
+        "not_after": {
+          "$ref": "https://uniqueoss.com/oaap/schemas/common.v0.1.json#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "not_before",
+        "not_after"
+      ]
+    }
+  },
+  "required": [
+    "rule_id",
+    "effect",
+    "tools",
+    "data_scopes"
+  ],
+  "examples": [
+    {
+      "rule_id": "delete-hold",
+      "effect": "require_approval",
+      "tools": [
+        "crm.delete"
+      ],
+      "data_scopes": [
+        "demo"
+      ],
+      "risk_levels": [
+        "high"
+      ],
+      "budget": {
+        "currency": "USD",
+        "per_call_minor": 5,
+        "per_session_minor": 20,
+        "per_day_minor": 50
+      }
+    }
+  ]
+}
