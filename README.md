@@ -4,6 +4,8 @@
 
 **Development preview 0.1.0**
 
+[Local receipt recovery observer](research/outcomes/README.md) · Optional source update with seven passing local integration tests.
+
 OAAP helps applications control what AI agents can do. It checks permissions, asks for approval when required, tracks budgets and creates signed records of decisions and results.
 
 > **Status:** An independently developed working draft and local reference implementation. Not an IETF standard, not a certified L3 implementation, not an audited production service. No real systems are connected by default.
