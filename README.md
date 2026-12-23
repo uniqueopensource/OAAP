@@ -1,5 +1,7 @@
 # Open Agent Authority Protocol (OAAP)
 
+<img src="assets/logo.svg" width="96" height="96" alt="OAAP logo">
+
 **Development preview 0.1.0**
 
 OAAP helps applications control what AI agents can do. It checks permissions, asks for approval when required, tracks budgets and creates signed records of decisions and results.
