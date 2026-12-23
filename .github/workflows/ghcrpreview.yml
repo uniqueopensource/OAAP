@@ -1,0 +1,37 @@
+# One-time mirror of the existing, tested local synthetic demo image.
+name: Mirror tested preview to GitHub Packages
+on:
+  push:
+    branches: [ghcr-preview-publish]
+    paths: ['.github/ghcr-preview-publish.request']
+permissions: {}
+jobs:
+  mirror:
+    if: github.repository == 'uniqueopensource/OAAP' && github.ref == 'refs/heads/ghcr-preview-publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    env:
+      SOURCE: docker.io/uniqueoss/oaap@sha256:009a70afeb8beabad5c6c706b116928c66e94374f35c513358b17e11d0172ab9
+      DESTINATION: ghcr.io/uniqueopensource/oaap:0.1.0-alpha.1
+    steps:
+      - name: Verify source image
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull --platform linux/amd64 "$SOURCE"
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.version"}}' "$SOURCE")" = "0.1.0-alpha.1"
+          test "$(docker inspect --format '{{.Config.User}}' "$SOURCE")" = node
+          test "$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.source"}}' "$SOURCE")" = "https://github.com/uniqueopensource/OAAP"
+      - name: Mirror the verified preview
+        shell: bash
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag "$SOURCE" "$DESTINATION"
+          docker push "$DESTINATION"
+          test "$(docker inspect --format '{{.Id}}' "$SOURCE")" = "$(docker inspect --format '{{.Id}}' "$DESTINATION")"
