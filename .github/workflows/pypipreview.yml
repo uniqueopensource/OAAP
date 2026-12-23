@@ -1,0 +1,31 @@
+name: Publish Python preview
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: oaap-pypi-preview
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'uniqueopensource/OAAP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi-preview
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Download exact tested preview wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          curl --fail --location --silent --show-error --retry 3 \
+            https://github.com/uniqueopensource/OAAP/releases/download/v0.1.0-alpha.1/uniqueossoaap-0.1.0a1-py3-none-any.whl \
+            -o dist/uniqueossoaap-0.1.0a1-py3-none-any.whl
+          echo 'a976ae73b6590965637e828c69dc5546aa63154504ea4a18e7ade52f85b9f85e  dist/uniqueossoaap-0.1.0a1-py3-none-any.whl' | sha256sum --check
+      - name: Publish development preview through PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: dist/
+          attestations: true
