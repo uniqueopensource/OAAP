@@ -1,0 +1,41 @@
+# Test-only branch. No registry login or publishing.
+name: Container candidate test
+on:
+  push:
+    branches: [container-preview-test]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  build:
+    if: github.repository == 'uniqueopensource/OAAP' && github.ref == 'refs/heads/container-preview-test'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      IMAGE: oaap:preview
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the isolated local image
+        run: docker build --pull --platform linux/amd64 --tag "$IMAGE" .
+      - name: Test the actual image
+        shell: bash
+        run: |
+          set -euo pipefail
+          cid=$(docker run -d --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 128 --memory 512m --tmpfs /data:rw,noexec,nosuid,nodev,uid=1000,gid=1000,mode=0700 --tmpfs /tmp:rw,noexec,nosuid,nodev,mode=1777 "$IMAGE")
+          trap 'docker rm -f "$cid" >/dev/null' EXIT
+          for i in $(seq 1 30); do
+            state=$(docker inspect --format '{{.State.Health.Status}}' "$cid")
+            if [ "$state" = healthy ]; then break; fi
+            if [ "$(docker inspect --format '{{.State.Running}}' "$cid")" != true ]; then docker logs "$cid"; exit 1; fi
+            sleep 2
+          done
+          test "$(docker inspect --format '{{.State.Health.Status}}' "$cid")" = healthy
+          test "$(docker exec "$cid" id -u)" = 1000
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$cid")" = none
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' "$cid")" = true
+          test -z "$(docker port "$cid")"
+          test "$(docker exec "$cid" stat -c '%a' /data/admin-token)" = 600
+          docker exec "$cid" node --experimental-strip-types /app/gateway/smoke.mjs

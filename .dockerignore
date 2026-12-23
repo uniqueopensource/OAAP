@@ -1,0 +1,10 @@
+**
+!LICENSE
+!gateway/
+!gateway/package.json
+!gateway/package-lock.json
+!gateway/src/
+!gateway/src/**
+!container/
+!container/entrypoint.sh
+!container/smoke.mjs
