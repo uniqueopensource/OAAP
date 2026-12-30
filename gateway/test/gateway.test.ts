@@ -115,12 +115,13 @@ test('dry run does not charge or mutate; explicit deny overrides approval',async
 });
 test('persistent keys, idempotency and records survive restart', async t=>{
  const path=mkdtempSync(join(tmpdir(),'oaap-test-')),db=join(path,'db.sqlite');
- t.after(()=>rmSync(path,{recursive:true,force:true}));
+ let second:ReturnType<typeof create>|undefined;
+ t.after(async()=>{await second?.app.close();rmSync(path,{recursive:true,force:true});});
  const first=create({path:db});const issue=await mint(first);
  const held=(await invoke(first,issue.token,req('crm.delete','deletepersist'))).json(); const done=(await approval(first,held.invocation_id)).json();
  const initialKey=(await first.app.inject('/v1/keys')).json().keys[0];
  await first.app.close();
- const second=create({path:db});t.after(()=>second.app.close());
+ second=create({path:db});
  assert.deepEqual((await second.app.inject('/v1/keys')).json().keys[0],initialKey);
  assert.deepEqual((await invoke(second,issue.token,req('crm.delete','deletepersist'))).json(),done);
  assert.equal((await invoke(second,issue.token,req('crm.read','checkpersist'))).json().result.found,false);

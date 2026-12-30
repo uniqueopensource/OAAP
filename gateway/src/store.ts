@@ -74,7 +74,8 @@ export class AuthorityStore {
       return [receipt, token] as const;
     }, false);
     [this.receiptKeys, this.tokenKeys] = keys;
-    this.checkIntegrity();
+    // Windows keeps the file locked until the connection is closed.
+    try { this.checkIntegrity(); } catch (e) { this.db.close(); throw e; }
   }
   private checkIntegrity() {
     const checks = this.db.prepare('PRAGMA quick_check').all() as Record<string,unknown>[];
