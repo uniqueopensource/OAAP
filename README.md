@@ -117,3 +117,6 @@ Read [SECURITY.md](SECURITY.md) and the [threat model](security/threat-model.md)
 ## License
 
 Reference code and schemas: Apache-2.0 ([LICENSE](LICENSE)). Specification text in spec/: Creative Commons Attribution 4.0 ([license](spec/LICENSE-CC-BY-4.0)). The schema URLs are development identifiers, not a live schema hosting service.
+
+<!-- CONTRIBUTORS:START -->
+<!-- CONTRIBUTORS:END -->
