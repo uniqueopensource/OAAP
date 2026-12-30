@@ -166,5 +166,7 @@ test('actual CLI serves signed demo and supports graceful shutdown',async t=>{
   assert.equal(addr.verified,true);
   const body=await (await fetch('http://127.0.0.1:'+addr.port+'/snapshot')).json();
   assert.equal(body.entry_id,registry.snapshot.entry_id);
-  const exited=new Promise(resolve=>child.once('exit',resolve));child.kill('SIGTERM');assert.equal(await exited,0);
+  const exited=new Promise(resolve=>child.once('exit',resolve));child.kill('SIGTERM');
+  // Windows has no SIGTERM: the process is ended at once and reports no exit code.
+  assert.equal(await exited,process.platform==='win32'?null:0);
 });
