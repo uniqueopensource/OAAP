@@ -5,17 +5,14 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
-  # Safe here: the bot never checks out or runs code from the pull request.
-  pull_request_target:
-    types: [opened, reopened, closed]
   schedule:
-    - cron: '37 4 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
     inputs:
       task:
         description: What to do
         type: choice
-        options: [post-issues, release-notes, check-replies]
+        options: [post-issues, release-notes, check-now]
       title:
         description: Issue title. Leave empty to use .github/planned-issues.json
         required: false
