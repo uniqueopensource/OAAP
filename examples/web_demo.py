@@ -106,7 +106,7 @@ def serve(demo,port):
             if not self.valid_host():
                 self.reply(403,{"error":"Invalid local host"});return
             if self.path=="/":
-                self.reply(200,(WEB/"index.html").read_text().replace("__CSRF__",csrf).encode(),"text/html; charset=utf-8")
+                self.reply(200,(WEB/"index.html").read_text(encoding="utf-8").replace("__CSRF__",csrf).encode(),"text/html; charset=utf-8")
             elif self.path in ("/style.css","/app.js"):
                 mime="text/css" if self.path.endswith(".css") else "text/javascript"
                 self.reply(200,(WEB/self.path[1:]).read_bytes(),mime)

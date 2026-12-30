@@ -1,0 +1,31 @@
+name: Works on every system
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # cryptography, used by the Python tests, has no Windows ARM build.
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-local.txt
+      - run: npm --prefix gateway ci --ignore-scripts
+      - run: npm --prefix gateway test
+      - run: npm --prefix registry test
+      - run: python -m conformance.run --level reference

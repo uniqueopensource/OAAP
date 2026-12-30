@@ -81,10 +81,11 @@ def launch(approval_ttl_ms=2500):
                     "OAAP_KEY_PATH":str(Path(tmp)/"gateway-key.pem"), "OAAP_PORT":str(port),
                     "OAAP_HOST":"127.0.0.1", "OAAP_APPROVAL_TTL_MS":str(approval_ttl_ms),
                     "NODE_ENV":"test"})
-        command=["npm","--prefix",str(ROOT/"gateway"),"start"]
+        # Start Node directly. npm is a batch file on Windows and would add a process to stop.
+        command=["node","--experimental-strip-types","src/server.ts"]
         log=Path(tmp)/"gateway.log"
-        with log.open("w+") as fp:
-            proc=subprocess.Popen(command,env=env,cwd=ROOT,stdout=fp,stderr=subprocess.STDOUT,start_new_session=True)
+        with log.open("w+",encoding="utf-8") as fp:
+            proc=subprocess.Popen(command,env=env,cwd=ROOT/"gateway",stdout=fp,stderr=subprocess.STDOUT,start_new_session=True)
             try:
                 client=Http("http://127.0.0.1:"+str(port),admin)
                 deadline=time.monotonic()+25
@@ -104,13 +105,9 @@ def launch(approval_ttl_ms=2500):
                     time.sleep(.1)
                 yield client
             finally:
-                import signal
-                try:
-                    os.killpg(proc.pid, signal.SIGTERM)
-                except ProcessLookupError:
-                    pass
+                proc.terminate()
                 try:
                     proc.wait(timeout=5)
                 except subprocess.TimeoutExpired:
-                    os.killpg(proc.pid,signal.SIGKILL)
+                    proc.kill()
                     proc.wait()
