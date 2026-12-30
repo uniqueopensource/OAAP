@@ -119,4 +119,8 @@ Read [SECURITY.md](SECURITY.md) and the [threat model](security/threat-model.md)
 Reference code and schemas: Apache-2.0 ([LICENSE](LICENSE)). Specification text in spec/: Creative Commons Attribution 4.0 ([license](spec/LICENSE-CC-BY-4.0)). The schema URLs are development identifiers, not a live schema hosting service.
 
 <!-- CONTRIBUTORS:START -->
+<h2>Contributors <a href="https://github.com/uniqueopensource/OAAP/graphs/contributors"><img src=".github/contributors/count.svg" alt="1" height="20" align="top"/></a></h2>
+<p>
+  <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src=".github/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
+</p>
 <!-- CONTRIBUTORS:END -->
