@@ -1,6 +1,6 @@
 # Open Agent Authority Protocol (OAAP)
 
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/OAAP#run-with-docker)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/oaap?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/oaap)
 
 <img src="assets/logo.svg" width="96" height="96" alt="OAAP logo">
 
@@ -72,10 +72,10 @@ The demo generates local credentials, starts a loopback-only gateway with a temp
 See the whole flow with a fake CRM, without installing Node or Python:
 
 ```sh
-docker run --rm $(docker build -q https://github.com/uniqueopensource/OAAP.git)
+docker run --rm uniqueoss/oaap:demo
 ```
 
-The first run builds the image from this repository, so it takes a little longer. It approves its own synthetic request, prints the signed receipts and removes everything on exit.
+It approves its own synthetic request, prints the signed receipts and removes everything on exit.
 
 ## Downloads
 
