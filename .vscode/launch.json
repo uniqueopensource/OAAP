@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Test",
+      "type": "debugpy",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "module": "conformance.run",
+      "args": [
+        "--level",
+        "reference"
+      ]
+    },
+    {
+      "name": "Web demo",
+      "type": "debugpy",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "program": "${workspaceFolder}/examples/web_demo.py",
+      "args": []
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Install gateway",
+      "type": "shell",
+      "command": "npm --prefix gateway ci --ignore-scripts",
+      "problemMatcher": []
+    },
+    {
+      "label": "Test gateway",
+      "type": "shell",
+      "command": "npm --prefix gateway test",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Test registry",
+      "type": "shell",
+      "command": "npm --prefix registry test",
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "Install",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "-r",
+        "requirements-local.txt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Test",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "-m",
+        "conformance.run",
+        "--level",
+        "reference"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Web demo",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": [
+        "examples/web_demo.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
