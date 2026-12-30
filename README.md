@@ -1,5 +1,7 @@
 # Open Agent Authority Protocol (OAAP)
 
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/OAAP#run-with-docker)
+
 <img src="assets/logo.svg" width="96" height="96" alt="OAAP logo">
 
 **Development preview 0.1.0**
@@ -64,6 +66,16 @@ python examples/crm_demo.py --auto-approve
 For the local web console, run `python examples/web_demo.py` and visit `http://127.0.0.1:8790`. It uses the same disposable gateway and verifies the signed receipt chain before displaying results.
 
 The demo generates local credentials, starts a loopback-only gateway with a temporary SQLite database, prints signed receipts and verifies them independently before teardown. Never use real customer records for the demo.
+
+## Run with Docker
+
+See the whole flow with a fake CRM, without installing Node or Python:
+
+```sh
+docker run --rm $(docker build -q https://github.com/uniqueopensource/OAAP.git)
+```
+
+The first run builds the image from this repository, so it takes a little longer. It approves its own synthetic request, prints the signed receipts and removes everything on exit.
 
 ## Downloads
 
