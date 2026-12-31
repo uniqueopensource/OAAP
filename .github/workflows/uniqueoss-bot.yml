@@ -5,6 +5,9 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
+  workflow_run:
+    workflows: ["Works on every system"]
+    types: [completed]
   schedule:
     - cron: '37 * * * *'
   workflow_dispatch:
