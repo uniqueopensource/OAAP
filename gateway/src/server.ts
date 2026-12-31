@@ -1,4 +1,5 @@
 import Fastify, { type FastifyRequest } from 'fastify';
+import limiter from '@fastify/rate-limit';
 import { pathToFileURL } from 'node:url';
 import { CAPABILITIES, VERSION, sameSecret } from './protocol.ts';
 import { AuthorityStore, AuthorityError, type StoreOptions } from './store.ts';
@@ -33,12 +34,10 @@ export function createGateway(options: GatewayOptions) {
       done(null,parseStrictJson(payload));
     } catch {done(new AuthorityError(400,'INVALID_REQUEST'),undefined);}
   });
-  // Aggregate, bounded fixed-window rate limit, keyed on remote loopback address. No raw token is used as key.
-  let windowStart=Date.now(),calls=0;
-  app.addHook('onRequest',async (_req,reply)=>{
-    if (Date.now()-windowStart>=60000) {windowStart=Date.now();calls=0;}
-    if (++calls>rateLimit) {reply.code(429).header('Retry-After','60').send({error:'RATE_LIMITED'});}
-  });
+  // One fixed window for all requests together. No token is ever used as a key.
+  app.register(limiter,{max:rateLimit,timeWindow:60000,keyGenerator:()=>'all',errorResponseBuilder:()=>new AuthorityError(429,'RATE_LIMITED'),
+    addHeaders:{'x-ratelimit-limit':false,'x-ratelimit-remaining':false,'x-ratelimit-reset':false,'retry-after':true},
+    addHeadersOnExceeding:{'x-ratelimit-limit':false,'x-ratelimit-remaining':false,'x-ratelimit-reset':false}});
   app.addHook('onSend',async (_req,reply,payload)=>{
     reply.header('Cache-Control','no-store').header('X-Content-Type-Options','nosniff');
     return payload;
@@ -55,33 +54,36 @@ export function createGateway(options: GatewayOptions) {
     // No stack traces, token bytes, invocation arguments or private keys go to clients or logs.
     return reply.code(503).send({error:'POLICY_UNAVAILABLE'});
   });
-  app.setNotFoundHandler((_req,reply)=>reply.code(404).send({error:'NOT_FOUND'}));
-  app.get('/healthz',()=>({status:'ok'}));
-  app.get('/readyz',(_req,reply)=>{if(!store.ready())return reply.code(503).send({status:'unavailable'});return {status:'ready'};});
-  app.get('/metrics',(_req,reply)=>reply.type('text/plain; version=0.0.4').send(store.metrics()));
-  app.get('/v1/manifest',()=>({version:VERSION,capabilities:CAPABILITIES}));
-  app.get('/v1/keys',()=>({keys:[store.receiptKeys.jwk]}));
-  app.post('/v1/grants',async (req,reply)=>{
-    admin(req); return reply.code(201).send(store.issue(requireParsed(grantSchema,req.body)));
-  });
-  app.post('/v1/invoke',async req=>{
-    const grantId=await store.authenticate(bearer(req));
-    return store.invoke(grantId,requireParsed(invokeSchema,req.body));
-  });
-  app.get('/v1/approvals/:invocation_id', req=>{
-    admin(req); return store.approvalDetails(requireParsed(invocationParamsSchema,req.params).invocation_id);
-  });
-  app.post('/v1/approvals/:invocation_id', req=>{
-    admin(req); return store.approve(requireParsed(invocationParamsSchema,req.params).invocation_id,requireParsed(approvalSchema,req.body));
-  });
-  app.post('/v1/revoke', req=>{
-    admin(req); return store.revoke(requireParsed(revokeSchema,req.body).grant_id);
-  });
-  app.get('/v1/receipts', req=>{
-    admin(req); return {receipts:store.receipts(requireParsed(principalQuerySchema,req.query).principal)};
-  });
-  app.get('/v1/checkpoints',req=>{
-    admin(req);return store.checkpoint(requireParsed(principalQuerySchema,req.query).principal);
+  // The routes load after the limiter, so it covers every one of them.
+  app.register(async app=>{
+    app.setNotFoundHandler({preHandler:app.rateLimit()},(_req,reply)=>reply.code(404).send({error:'NOT_FOUND'}));
+    app.get('/healthz',()=>({status:'ok'}));
+    app.get('/readyz',(_req,reply)=>{if(!store.ready())return reply.code(503).send({status:'unavailable'});return {status:'ready'};});
+    app.get('/metrics',(_req,reply)=>reply.type('text/plain; version=0.0.4').send(store.metrics()));
+    app.get('/v1/manifest',()=>({version:VERSION,capabilities:CAPABILITIES}));
+    app.get('/v1/keys',()=>({keys:[store.receiptKeys.jwk]}));
+    app.post('/v1/grants',async (req,reply)=>{
+      admin(req); return reply.code(201).send(store.issue(requireParsed(grantSchema,req.body)));
+    });
+    app.post('/v1/invoke',async req=>{
+      const grantId=await store.authenticate(bearer(req));
+      return store.invoke(grantId,requireParsed(invokeSchema,req.body));
+    });
+    app.get('/v1/approvals/:invocation_id', req=>{
+      admin(req); return store.approvalDetails(requireParsed(invocationParamsSchema,req.params).invocation_id);
+    });
+    app.post('/v1/approvals/:invocation_id', req=>{
+      admin(req); return store.approve(requireParsed(invocationParamsSchema,req.params).invocation_id,requireParsed(approvalSchema,req.body));
+    });
+    app.post('/v1/revoke', req=>{
+      admin(req); return store.revoke(requireParsed(revokeSchema,req.body).grant_id);
+    });
+    app.get('/v1/receipts', req=>{
+      admin(req); return {receipts:store.receipts(requireParsed(principalQuerySchema,req.query).principal)};
+    });
+    app.get('/v1/checkpoints',req=>{
+      admin(req);return store.checkpoint(requireParsed(principalQuerySchema,req.query).principal);
+    });
   });
   const sweep=setInterval(()=>{try {store.sweep();} catch { /* Next request still rechecks the wall clock. */ }},Math.min(options.holdMs,1000));
   sweep.unref();

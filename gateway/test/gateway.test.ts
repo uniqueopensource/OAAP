@@ -193,3 +193,16 @@ test('restart refuses a tampered receipt even if a local operator removed immuta
  raw.prepare('UPDATE receipts SET envelope=? WHERE sequence=1').run(JSON.stringify(changed));raw.close();
  assert.throws(()=>create({path:db}),/Receipt chain failed integrity check/);
 });
+
+test('the rate limit counts every request together and a refused one does nothing',async t=>{
+ const g=create({rateLimit:3});t.after(()=>g.app.close());
+ const issued=await mint(g);
+ assert.equal((await invoke(g,issued.token,req('crm.read','in'))).statusCode,200);
+ assert.equal((await g.app.inject('/missing')).statusCode,404);
+ const before=g.store.receipts('person').length;
+ for(const r of [await invoke(g,issued.token,req('crm.read','over')),await invoke(g,'bad',{}),await g.app.inject('/healthz'),await g.app.inject('/missing')]){
+  assert.equal(r.statusCode,429);assert.deepEqual(r.json(),{error:'RATE_LIMITED'});
+  assert.ok(Number(r.headers['retry-after'])>0);assert.equal(r.headers['cache-control'],'no-store');
+ }
+ assert.equal(g.store.receipts('person').length,before);
+});

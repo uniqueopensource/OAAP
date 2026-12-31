@@ -15,6 +15,8 @@ from conformance.client import launch
 from conformance.verify import verify_receipt,verify_chain
 
 WEB=Path(__file__).resolve().parent/"web"
+# The only files the demo serves. A request picks one of these and never names a path.
+ASSETS={"/style.css":("style.css","text/css"),"/app.js":("app.js","text/javascript")}
 PRINCIPAL="demo-principal"
 def checked(response):
     code,body=response
@@ -107,9 +109,9 @@ def serve(demo,port):
                 self.reply(403,{"error":"Invalid local host"});return
             if self.path=="/":
                 self.reply(200,(WEB/"index.html").read_text(encoding="utf-8").replace("__CSRF__",csrf).encode(),"text/html; charset=utf-8")
-            elif self.path in ("/style.css","/app.js"):
-                mime="text/css" if self.path.endswith(".css") else "text/javascript"
-                self.reply(200,(WEB/self.path[1:]).read_bytes(),mime)
+            elif self.path in ASSETS:
+                name,mime=ASSETS[self.path]
+                self.reply(200,(WEB/name).read_bytes(),mime)
             elif self.path=="/api/state":
                 try:
                     with demo.lock: self.reply(200,demo.state())
