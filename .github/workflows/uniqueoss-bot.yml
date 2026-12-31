@@ -5,6 +5,8 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
+  push:
+    branches: [main]
   workflow_run:
     workflows: ["Works on every system"]
     types: [completed]
@@ -31,7 +33,7 @@ on:
 permissions: {}
 jobs:
   bot:
-    if: github.event.sender.type != 'Bot' && inputs.task != 'release-notes'
+    if: github.event.sender.type != 'Bot' && inputs.task != 'release-notes' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request')
     permissions:
       contents: read
       actions: read
