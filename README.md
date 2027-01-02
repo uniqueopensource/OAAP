@@ -1,8 +1,31 @@
-# Open Agent Authority Protocol (OAAP)
+<div align="center">
+
+<h1><img src="assets/logo.svg" width="34" alt=""> Open Agent Authority Protocol (OAAP)</h1>
+
+**Control what AI agents can do.**
+
+Permissions, approvals, budgets and signed records of every decision.
+
+[Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/OAAP/releases) · [Issues](https://github.com/uniqueopensource/OAAP/issues)
 
 [![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/oaap?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/oaap)
+[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/OAAP?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/OAAP/stargazers)
+[![License](https://img.shields.io/badge/license-Apache%202.0-2EA44F)](LICENSE)
 
-<img src="assets/logo.svg" width="96" height="96" alt="OAAP logo">
+</div>
+
+**Windows, macOS and Linux (Docker)**
+
+```sh
+docker run --rm uniqueoss/oaap:demo
+```
+
+**From source**
+
+```sh
+git clone https://github.com/uniqueopensource/OAAP
+cd OAAP
+```
 
 **Development preview 0.1.0**
 
