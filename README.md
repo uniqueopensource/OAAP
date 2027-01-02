@@ -9,7 +9,6 @@ Permissions, approvals, budgets and signed records of every decision.
 [Website](https://uniqueoss.com) · [Releases](https://github.com/uniqueopensource/OAAP/releases) · [Issues](https://github.com/uniqueopensource/OAAP/issues)
 
 [![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/oaap?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/oaap)
-[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/OAAP?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/OAAP/stargazers)
 [![License](https://img.shields.io/badge/license-Apache%202.0-2EA44F)](LICENSE)
 
 </div>
